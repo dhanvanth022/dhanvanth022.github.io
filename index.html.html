@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adari Dhanvanth | Full-Stack Developer & AI/Data Engineer</title>
+  <meta name="description" content="Portfolio of Adari Dhanvanth — B.Tech CSE Undergraduate at Malla Reddy University, Hyderabad. Full-Stack Developer & AI/Data Engineer." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dark: {
+              950: '#05070d',
+              900: '#0a0f1c',
+              800: '#111827',
+              700: '#1e293b',
+            },
+            accent: {
+              cyan: '#06b6d4',
+              indigo: '#6366f1',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Subtle Background Grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 12px 40px -12px rgba(6, 182, 212, 0.18);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Toast Animation */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-dark-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Ambient Glow Orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="bg-grid absolute inset-0 opacity-70"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-indigo-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-cyan-400/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+            <span class="font-mono font-bold text-white text-sm">AD</span>
+          </div>
+          <span class="font-semibold tracking-tight text-white hidden sm:inline">Adari <span class="text-cyan-400">Dhanvanth</span></span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#about" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">About</a>
+          <a href="#experience" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">Experience</a>
+          <a href="#projects" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">Projects</a>
+          <a href="#skills" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">Skills</a>
+          <a href="#education" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">Education</a>
+          <a href="#certifications" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg transition-colors">Certifications</a>
+          <a href="#contact" class="ml-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">Contact</a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors focus:outline-none">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-900/95 backdrop-blur-xl border-b border-slate-800/80 px-4 pt-2 pb-5 space-y-1">
+      <a href="#about" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">About</a>
+      <a href="#experience" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">Experience</a>
+      <a href="#projects" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">Projects</a>
+      <a href="#skills" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">Skills</a>
+      <a href="#education" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">Education</a>
+      <a href="#certifications" class="mobile-link block px-4 py-2.5 text-sm text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 rounded-xl transition-colors">Certifications</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 text-sm font-medium text-center text-white bg-gradient-to-r from-cyan-500 to-indigo-600 rounded-xl mt-2">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-cyan-500/30 text-xs sm:text-sm font-mono text-cyan-300 mb-8">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Available for Software & AI/Data Roles • Hyderabad, IN
+        </div>
+
+        <!-- Name -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight mb-4">
+          Adari <span class="text-gradient">Dhanvanth</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-mono text-sm sm:text-lg lg:text-xl text-cyan-300/90 font-medium mb-6">
+          B.Tech CSE Undergraduate | Full-Stack Developer &amp; AI/Data Engineer
+        </p>
+
+        <!-- Compelling Tagline -->
+        <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg leading-relaxed mb-10">
+          Crafting intelligent <span class="text-slate-200 font-medium">RAG-powered AI assistants</span>, scalable full-stack web applications with <span class="text-slate-200 font-medium">Spring Boot &amp; MERN</span>, and automated cloud data pipelines on <span class="text-slate-200 font-medium">AWS</span>.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
+            <span>View Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="https://rag-doc-app-tljpvin6m6tjdnx2x9vwsr.streamlit.app/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-cyan-300 glass-card border border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-200 transition-all hover:-translate-y-0.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Live AI Demo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-slate-200 glass-card hover:text-cyan-300 transition-all hover:-translate-y-0.5">
+            <span>Get in Touch</span>
+          </a>
+        </div>
+
+        <!-- Quick Social & Contact Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm">
+          <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer" title="Click to copy email">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="font-mono text-xs sm:text-sm">dhanvanthadari8@gmail.com</span>
+            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+
+          <a href="tel:+918639374788" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-slate-300 hover:text-cyan-300 transition-colors">
+            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span class="font-mono text-xs sm:text-sm">+91-8639374788</span>
+          </a>
+
+          <a href="https://github.com/dhanvanth022" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-slate-300 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/adari-dhanvanth-20ba48375/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-slate-300 hover:text-cyan-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Summary Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">01. About Me</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Summary &amp; Background</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Main Bio Card -->
+          <div class="reveal lg:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                Passionate Builder &amp; Problem Solver
+              </h3>
+              <p class="text-slate-300 leading-relaxed mb-4">
+                I am a Computer Science &amp; Engineering undergraduate at <span class="text-white font-medium">Malla Reddy University, Hyderabad</span> (2023–Present, CGPA: <span class="text-cyan-400 font-mono">8.55</span>). I thrive at the intersection of intelligent automation, backend architecture, and intuitive user interfaces.
+              </p>
+              <p class="text-slate-400 leading-relaxed">
+                My hands-on experience spans building <span class="text-slate-200">AI-powered applications (RAG pipelines)</span> with LangChain, FAISS, and Gemini API, developing <span class="text-slate-200">scalable full-stack web apps</span> using MERN and Java Spring Boot, and orchestrating <span class="text-slate-200">cloud data engineering workflows</span> on AWS.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-800/80">
+              <div>
+                <p class="font-mono text-2xl font-bold text-cyan-400">8.55</p>
+                <p class="text-xs text-slate-400 mt-1">B.Tech CGPA</p>
+              </div>
+              <div>
+                <p class="font-mono text-2xl font-bold text-indigo-400">3+</p>
+                <p class="text-xs text-slate-400 mt-1">Core Projects</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="font-mono text-2xl font-bold text-purple-400">6+</p>
+                <p class="text-xs text-slate-400 mt-1">Certifications</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extracurricular & Hobbies Card -->
+          <div class="reveal flex flex-col gap-6">
+            <div class="glass-card rounded-2xl p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h4 class="text-white font-semibold mb-2">Extracurricular</h4>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Volunteer at <span class="text-indigo-300 font-medium">TechSpark</span> for E-Sports activities, contributing to event coordination and team collaboration.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h4 class="text-white font-semibold mb-3">Hobbies</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 flex items-center gap-1.5">
+                  <span>📚</span> Reading Books
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 flex items-center gap-1.5">
+                  <span>⚽</span> Playing Football
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">02. Experience</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Work &amp; Internships</h2>
+        </div>
+
+        <div class="relative border-l-2 border-slate-800 pl-6 sm:pl-10 space-y-10 ml-2 sm:ml-4">
+          <!-- Experience 1 -->
+          <div class="reveal relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20"></span>
+            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-white">AIGA - AI for Generation &amp; Automation</h3>
+                  <p class="text-cyan-400 font-medium text-sm">Brain O Vision Solution Pvt. Ltd.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+                  May 2026 – July 2026
+                </span>
+              </div>
+              <ul class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="text-cyan-400 mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span><strong class="text-white">Enterprise Document Q&amp;A Bot (RAG Pipeline):</strong> Built an AI document assistant using Python, LangChain, and FAISS that enables users to query multi-page internal PDFs with accurate, source-cited answers. <a href="https://rag-doc-app-tljpvin6m6tjdnx2x9vwsr.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 ml-1 text-cyan-400 hover:text-cyan-300 font-mono text-xs underline underline-offset-4 decoration-cyan-500/40 hover:decoration-cyan-300 transition-colors">Live App &#8599;</a></span>
+                </li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">LangChain</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">FAISS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">RAG Pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="reveal relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-500/20"></span>
+            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-white">AWS - Data Engineering</h3>
+                  <p class="text-indigo-400 font-medium text-sm">Eduskills</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 font-mono text-xs text-indigo-300">
+                  January 2026 – March 2026
+                </span>
+              </div>
+              <ul class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="text-indigo-400 mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span>Built data pipelines using <strong class="text-white">AWS (S3, EC2, Lambda)</strong> for efficient data processing.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-indigo-400 mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span>Used <strong class="text-white">Python and SQL</strong> to clean, transform, and automate ETL workflows.</span>
+                </li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">AWS S3</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">EC2</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">Lambda</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 font-mono text-xs text-slate-300">SQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-10 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">03. Projects</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Featured Builds</h2>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl glass-card">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">All</button>
+            <button data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition-all">AI / ML</button>
+            <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition-all">Full-Stack</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1: RAG Bot -->
+          <article data-category="ai" class="project-card reveal glass-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1.5 group">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300">AI / ML</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-3">
+                Enterprise Document Q&amp;A Bot (RAG Pipeline)
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Built an AI document assistant that enables users to query multi-page PDF documents and receive accurate, source-cited answers. Implemented a RAG pipeline using document processing, HuggingFace embeddings, and FAISS vector search with Gemini API integration.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/80 mb-4">
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-cyan-200">Python</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">LangChain</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">FAISS</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">HuggingFace Embeddings</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-indigo-300">Gemini API</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">Streamlit</span>
+              </div>
+              <a href="https://rag-doc-app-tljpvin6m6tjdnx2x9vwsr.streamlit.app/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-md shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span>Live Demo &#8599;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Smart Inventory Management System -->
+          <article data-category="fullstack" class="project-card reveal glass-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1.5 group">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 font-mono text-[11px] text-indigo-300">Full-Stack</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors mb-3">
+                Smart Inventory Management System
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Developed a full-stack inventory management application to manage products, categories, stock, and inventory operations. Implemented REST APIs and database integration for efficient inventory tracking and management.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/80">
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-indigo-200">Java</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">Spring Boot</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-cyan-200">React.js</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">MySQL</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Cultural Crossroads -->
+          <article data-category="fullstack" class="project-card reveal glass-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1.5 group">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 font-mono text-[11px] text-purple-300">MERN Stack</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors mb-3">
+                Cultural Crossroads
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Developed a web application to connect users with diverse cultures, traditions, and cultural experiences. Implemented frontend components and backend functionality with database integration.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/80">
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-emerald-300">MongoDB</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">Express.js</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-cyan-200">React.js</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-800/90 font-mono text-[11px] text-slate-300">Node.js</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">04. Technical Skills</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Tools &amp; Technologies</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Programming Languages -->
+          <div class="reveal glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-mono text-cyan-400 uppercase tracking-wider mb-4">Programming Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">Java</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">Python</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">JavaScript</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">SQL</span>
+            </div>
+          </div>
+
+          <!-- Core Concepts -->
+          <div class="reveal glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-mono text-indigo-400 uppercase tracking-wider mb-4">Core Concepts</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">OOP</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Data Structures &amp; Algorithms</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">DBMS</span>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="reveal glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-mono text-cyan-400 uppercase tracking-wider mb-4">Frontend</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">HTML</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">CSS</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">JavaScript</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">React.js</span>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="reveal glass-card rounded-2xl p-6 md:col-span-2 lg:col-span-2">
+            <h3 class="text-sm font-mono text-indigo-400 uppercase tracking-wider mb-4">Backend</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Java</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Spring Boot</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">REST APIs</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Node.js</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Express.js</span>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="reveal glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-mono text-purple-400 uppercase tracking-wider mb-4">Databases</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-purple-400/60 hover:text-purple-300 transition-colors">MySQL</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-purple-400/60 hover:text-purple-300 transition-colors">MongoDB</span>
+            </div>
+          </div>
+
+          <!-- AI & Cloud -->
+          <div class="reveal glass-card rounded-2xl p-6 md:col-span-2 lg:col-span-3">
+            <h3 class="text-sm font-mono text-cyan-400 uppercase tracking-wider mb-4">AI &amp; Cloud</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">LangChain</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">FAISS</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">HuggingFace Embeddings</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-indigo-400/60 hover:text-indigo-300 transition-colors">Gemini API</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-colors">Streamlit</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white hover:border-purple-400/60 hover:text-purple-300 transition-colors">AWS (S3, EC2, Lambda)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">05. Education</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Academic Background</h2>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Degree 1 -->
+          <div class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">B.Tech — Computer Science &amp; Engineering</h3>
+              <p class="text-cyan-400 text-sm font-medium mt-0.5">Malla Reddy University, Hyderabad</p>
+              <p class="text-slate-400 text-xs font-mono mt-1.5">2023 – Present</p>
+            </div>
+            <div class="inline-flex self-start sm:self-auto px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-center">
+              <div>
+                <p class="font-mono text-lg font-bold text-cyan-300">8.55</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">CGPA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Degree 2 -->
+          <div class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">Class XII — MPC</h3>
+              <p class="text-indigo-400 text-sm font-medium mt-0.5">Sri Chaitanya Jr College</p>
+              <p class="text-slate-400 text-xs font-mono mt-1.5">2021 – 2023</p>
+            </div>
+            <div class="inline-flex self-start sm:self-auto px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-center">
+              <div>
+                <p class="font-mono text-lg font-bold text-indigo-300">92.0%</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Score</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Degree 3 -->
+          <div class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">Class X — SSC</h3>
+              <p class="text-purple-400 text-sm font-medium mt-0.5">Sri Chaitanya EM School</p>
+              <p class="text-slate-400 text-xs font-mono mt-1.5">2020 – 2021</p>
+            </div>
+            <div class="inline-flex self-start sm:self-auto px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-center">
+              <div>
+                <p class="font-mono text-lg font-bold text-purple-300">9.5</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">GPA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">06. Certifications</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Credentials &amp; Achievements</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">IBM Data Science</h3>
+              <p class="text-slate-400 text-xs mt-1">Coursera • 2026</p>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">B2 Cambridge Certificate</h3>
+              <p class="text-slate-400 text-xs mt-1">Cambridge Assessment English</p>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">AICTE-EduSkills Internship Certificate</h3>
+              <p class="text-slate-400 text-xs mt-1">AWS Data Engineering</p>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">8-Hour Hackathon Participation</h3>
+              <p class="text-slate-400 text-xs mt-1">HACKATHON 2K25, organized by MRUH</p>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">AWS Academy Graduate</h3>
+              <p class="text-slate-400 text-xs mt-1">Data Engineering</p>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-base">AWS Academy Graduate</h3>
+              <p class="text-slate-400 text-xs mt-1">Cloud Foundations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-12 text-center">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 uppercase tracking-widest mb-2">07. Contact</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Let's Connect</h2>
+          <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Have a role, project, or collaboration in mind? Drop a message or reach out directly.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <!-- Direct Contact Info -->
+          <div class="reveal lg:col-span-2 flex flex-col gap-4">
+            <div class="glass-card rounded-2xl p-6">
+              <p class="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-1">Email</p>
+              <a href="mailto:dhanvanthadari8@gmail.com" class="text-white font-medium text-sm sm:text-base break-all hover:text-cyan-300 transition-colors">
+                dhanvanthadari8@gmail.com
+              </a>
+              <button onclick="copyEmail()" class="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email Address
+              </button>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <p class="font-mono text-xs text-indigo-400 uppercase tracking-wider mb-1">Phone</p>
+              <a href="tel:+918639374788" class="text-white font-medium text-sm sm:text-base hover:text-indigo-300 transition-colors">
+                +91-8639374788
+              </a>
+              <p class="text-xs text-slate-400 mt-1">Hyderabad, Telangana, India</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <a href="https://github.com/dhanvanth022" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-center gap-2 text-sm font-medium text-slate-200 hover:text-white transition-all hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/adari-dhanvanth-20ba48375/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-center gap-2 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-all hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="reveal lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8">
+            <form id="contact-form" novalidate class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">Name</label>
+                  <input id="name" name="name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-dark-900/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-dark-900/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me about your opportunity or project..." class="w-full px-4 py-3 rounded-xl bg-dark-900/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors resize-none"></textarea>
+              </div>
+              <div id="form-feedback" class="hidden text-sm rounded-xl px-4 py-3"></div>
+              <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5 cursor-pointer">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="text-sm text-slate-400">
+        &copy; <span id="year">2026</span> <span class="text-white font-medium">Adari Dhanvanth</span>. All rights reserved.
+      </p>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="https://github.com/dhanvanth022" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="hover:text-white transition-colors inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/adari-dhanvanth-20ba48375/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-slate-900 border border-cyan-500/40 text-cyan-300 text-sm font-medium shadow-2xl opacity-0 pointer-events-none translate-y-4">
+    Email copied to clipboard!
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-dark-950/85', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+      } else {
+        navbar.classList.remove('bg-dark-950/85', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+      }
+    });
+
+    // Mobile hamburger menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Scroll Reveal with IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+          b.classList.add('text-slate-400', 'border-transparent');
+        });
+        btn.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+        btn.classList.remove('text-slate-400', 'border-transparent');
+
+        projectCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Toast notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 2600);
+    }
+
+    // Copy email using document.execCommand('copy') for iFrame compatibility
+    function copyEmail() {
+      const email = 'dhanvanthadari8@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + email);
+      } catch (err) {
+        showToast('Email: ' + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Contact form client-side validation & mock submission feedback
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        formFeedback.textContent = 'Please fill in all fields before sending.';
+        formFeedback.className = 'text-sm rounded-xl px-4 py-3 bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        formFeedback.textContent = 'Please enter a valid email address.';
+        formFeedback.className = 'text-sm rounded-xl px-4 py-3 bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        return;
+      }
+
+      formFeedback.textContent = `Thanks, ${name}! Your message has been received. I'll get back to you soon.`;
+      formFeedback.className = 'text-sm rounded-xl px-4 py-3 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+      contactForm.reset();
+      showToast('Message sent successfully!');
+    });
+  </script>
+</body>
+</html>
